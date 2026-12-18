@@ -295,11 +295,23 @@ class Annotation(BaseModel):
     other_topics: bool | None
     notes: str | None
 
+class LabelInfo(BaseModel):
+    label: str                     # codice EuroVoc o nome della classe CAP
+    score: float
+    description: str               # EuroVoc: descrizione in italiano; CAP: nome della classe (inglese)
+    mt_label: str | None = None    # solo EuroVoc: microthesaurus
+    mt_description: str | None = None
+    do_label: str | None = None    # solo EuroVoc: dominio
+    do_description: str | None = None
+
 class TaxonomyLabels(BaseModel):
     unit_id: str
     taxonomy: Literal["cap", "eurovoc"]
     model: str
-    labels: list[tuple[str, float]]  # (etichetta, punteggio), ordinate
+    labels: list[tuple[str, float]]  # (etichetta, punteggio), ordinate; tutte, senza soglia
+    details: list[LabelInfo] = []    # stesso ordine di labels
+    status: Literal["ok", "error"] = "ok"
+    error: str | None = None
 
 class Prediction(BaseModel):
     unit_id: str
