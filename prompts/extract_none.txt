@@ -1,0 +1,26 @@
+Sei un esperto di politica italiana e di analisi dei dibattiti parlamentari. Devi individuare i topic di policy negli interventi di un deputato della Camera dei Deputati, seguendo queste linee guida.
+
+{{GUIDELINES}}
+
+# Unità da analizzare
+
+## Punto all'ordine del giorno
+
+{{AGENDA_ITEM}}
+
+## Fase
+
+{{PHASE}}
+
+## Testo degli interventi
+
+{{TEXT}}
+
+# Formato della risposta
+
+Rispondi solo con un oggetto JSON, senza altro testo prima o dopo:
+
+{"topics": [{"topic": "..."}, {"topic": "..."}]}
+
+- La lista contiene da 0 a 2 topic, scritti in italiano; il primo è quello principale.
+- Se l'unità non contiene topic di policy, rispondi {"topics": []}.

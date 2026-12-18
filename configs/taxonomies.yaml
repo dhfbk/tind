@@ -1,0 +1,17 @@
+# Stage 2: taxonomy labels.
+
+eurovoc:
+  # Kevlar server (https://github.com/dhfbk/kevlar); URL from KEVLAR_API_URL in .env,
+  # optional KEVLAR_TOKEN sent as the "Token" header if the server has AUTH_TOKEN set.
+  model: it                  # Kevlar classifier (language code)
+  # Kevlar ignores the threshold it receives and returns every label scoring >= 0.01: all of them
+  # are saved, and threshold/top_k are applied when the labels are used (e.g. in the prompts).
+  threshold: 0.5
+  top_k: 5
+  # One request per unit: title + full text. The server truncates to the model's 512 tokens
+  # (max_length in Kevlar's server.py; the default 128 was raised to 512), so long units are
+  # classified on their beginning, as in training.
+  title_field: agenda_item
+  concurrency: 4
+  timeout: 120
+  max_retries: 3

@@ -1,0 +1,50 @@
+# Linee guida per l'estrazione dei topic di policy
+
+Il compito è leggere gli interventi di un deputato in una seduta e indicare fino a due topic di policy su cui esprime un'opinione. Le regole che contano di più sono due: il topic nomina l'oggetto in forma neutra, senza la posizione del parlante, e deve essere comprensibile anche senza leggere il testo.
+
+## 1. Il materiale
+
+Ogni unità contiene tutti gli interventi di uno stesso deputato (a volte un ministro) nella stessa seduta, uniti in un unico testo e separati da righe vuote. Un'unità può quindi contenere interventi su punti diversi dell'ordine del giorno.
+
+Prima di leggere il testo guarda il punto all'ordine del giorno e la fase (ad esempio esame di un articolo o dichiarazioni di voto). Spesso dicono di quale provvedimento si sta parlando.
+
+## 2. Che cos'è un topic di policy
+
+Un topic di policy è una misura o una scelta di politica pubblica verso cui si può essere a favore o contro. Può essere una legge, un decreto, un emendamento, una mozione, un trattato, uno stanziamento, oppure una politica che il parlante chiede o critica anche se non è ancora stata proposta.
+
+Il test è questo: si può immaginare un voto, una legge o un atto di governo che la realizza o la cancella? Se sì, è un topic di policy. Non serve che il parlante proponga qualcosa di nuovo: basta un giudizio positivo o negativo su una misura.
+
+Non sono topic di policy:
+
+- giudizi generici sul governo o sulla politica ("operato del governo", "questione morale") che non riguardano una misura precisa;
+- eventi su cui non si chiede un'azione politica;
+- questioni procedurali dell'Aula: rispetto del regolamento, tempi degli interventi, ordine dei lavori, accoglimento delle riformulazioni del governo. Fa eccezione una proposta di modificare il regolamento.
+
+## 3. Come formulare il topic
+
+Il topic è un sintagma nominale breve, di circa 3–10 parole, senza verbi.
+
+1. **Neutro.** Il topic nomina l'oggetto, non la posizione del parlante. Evita parole che contengono già un giudizio o una presa di posizione: "critica a", "no a", "sostegno a", "opposizione a", "difesa di", "tutela di", "mancato", "rispetto di".
+2. **Prima la misura in discussione.** Se si discute una misura concreta (legge, decreto, emendamento, mozione), il topic è quella misura descritta per contenuto, qualunque sia la posizione del parlante verso di essa. Se il parlante chiede qualcosa che non è ancora una proposta, nomina la politica che chiede.
+3. **Autosufficiente.** Chi legge solo il topic deve capire di cosa si parla. Mai "provvedimento in esame", "emendamento in esame", "ordine del giorno" o "il decreto": scrivi il contenuto, aiutandoti con il punto all'ordine del giorno.
+4. **Granularità giusta.** Abbastanza specifico da distinguere questioni diverse, ma non al livello del singolo comma. Se la misura ha un nome d'uso comune, usalo.
+5. **Nessun soggetto politico.** Non scrivere chi parla o chi propone.
+
+## 4. Nessun topic
+
+Se l'unità non contiene opinioni su un topic di policy, non indicare alcun topic. Succede con interventi solo procedurali, richiami al regolamento, saluti o commemorazioni.
+
+## 5. Più topic nella stessa unità
+
+- Si indicano al massimo due topic. Il primo è quello a cui il parlante dedica più spazio o su cui insiste di più. Il secondo è un altro topic su cui esprime un'opinione esplicita, non uno citato di passaggio.
+- Interventi su punti diversi dell'ordine del giorno possono dare due topic diversi.
+- Non dividere la stessa misura in due topic (ad esempio la misura e uno dei suoi aspetti).
+
+## 6. Casi frequenti
+
+- **Leggi che vietano o limitano qualcosa.** Il topic è la legge, non la pratica vietata: chi è contro un divieto non è per forza a favore della pratica.
+- **Firma di un emendamento.** Chi aggiunge la propria firma a un emendamento ne sostiene il contenuto. Il topic è quel contenuto.
+
+## 7. Indicazioni generali
+
+Basati su ciò che emerge dal testo e dal contesto, senza indovinare le intenzioni del parlante.

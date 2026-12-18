@@ -1,0 +1,18 @@
+# Stage 4: pairs for equivalence annotation.
+seed: 20261217
+
+# Topic annotators are named after their file (version prefix such as "v2-" removed),
+# then mapped through these aliases.
+annotator_aliases:
+  hida: ida
+
+# One annotation workbook per equivalence annotator, each with all pairs.
+equivalence_annotators: [sara, alessio]
+
+# Artificial (cross-unit) pairs per batch, as a fraction of the new aligned pairs.
+artificial_ratio: 0.5
+# Share of artificial pairs that are hard (same_agenda, then lexical_neighbor); the rest are random.
+hard_share: 0.7
+
+# Lexical similarity above which a new pair is flagged as similar to an obsolete annotated pair.
+similar_threshold: 0.5

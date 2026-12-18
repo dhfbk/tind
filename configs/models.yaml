@@ -1,0 +1,22 @@
+# Stage 3: LLM extraction.
+# Endpoint URL and API key come from the .env file (OPENAI_BASE_URL, OPENAI_API_KEY), see paths.yaml.
+
+extraction:
+  seed: 20261218            # per-request seed = seed + sample_idx
+  temperature: 0.0          # main run (sample_idx 0)
+  n_samples: 3              # extra runs (sample_idx 1..n) at sample_temperature, for stability
+  sample_temperature: 0.7
+  top_p: 1.0
+  max_tokens: 32768         # cap only; reasoning models (e.g. qwen4) spend ~900 hidden tokens per answer
+  # How the JSON output is constrained: json_schema (vLLM, recent Ollama), json_object, or none.
+  response_format: json_schema
+  concurrency: 4            # parallel requests
+  timeout: 600              # seconds per request
+  max_api_retries: 3        # retries on connection/server errors (handled by the openai client)
+  extra_body: {}            # extra request fields passed as-is to the endpoint
+
+# Per-model overrides of the parameters above; keys are the model names as served by the endpoint.
+models: {}
+  # "Qwen/Qwen3-32B":
+  #   max_tokens: 4096
+  #   extra_body: {chat_template_kwargs: {enable_thinking: false}}

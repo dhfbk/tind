@@ -1,0 +1,14 @@
+# Python 3.11+ (tested with 3.12). Versions as in the development environment.
+pydantic==2.14.4
+pandas==3.1.2
+openpyxl==3.1.5
+PyYAML==6.0.5
+typer==0.29.4
+openai==3.73.0
+python-dotenv==1.2.4
+
+# Tests
+pytest==9.2.0
+
+# The tind package itself (installs the `tind` command)
+-e .

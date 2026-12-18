@@ -1,0 +1,30 @@
+[project]
+name = "tind"
+version = "0.1.0"
+description = "Inductive policy-topic extraction from Italian parliamentary debates"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2",
+    "pandas",
+    "openpyxl",
+    "pyyaml",
+    "typer",
+    "openai",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+tind = "tind.cli:app"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

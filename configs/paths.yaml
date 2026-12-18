@@ -1,0 +1,18 @@
+# All paths are relative to the project root.
+pairs:
+  registry: data/processed/pairs.jsonl          # derived export of the valid pairs (Pair schema)
+  annotation_dir: outputs/annotation            # pairs_<annotator>.xlsx are written here
+  backup_dir: outputs/annotation/backups        # one timestamped folder per sync
+  sync_log: outputs/annotation/sync_log.jsonl   # one line per sync
+
+# Stage 3: LLM extraction.
+extract:
+  env_file: .env                     # OPENAI_BASE_URL and OPENAI_API_KEY
+  prompts_dir: prompts               # extract_<condition>.txt, guidelines_short.txt
+  runs_dir: outputs/runs             # <condition>/<model>/predictions.jsonl and meta.json
+  cache_dir: outputs/cache/llm       # one JSON file per request, keyed by hash(model, prompt, parameters)
+
+# Stage 2: taxonomy labels.
+labels:
+  env_file: .env                     # KEVLAR_API_URL (and optional KEVLAR_TOKEN)
+  labels_dir: data/processed/labels  # <taxonomy>.jsonl and <taxonomy>.meta.json

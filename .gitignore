@@ -1,0 +1,33 @@
+# Secrets: endpoint URL and API key (.env.example is the template to commit)
+.env
+
+# Data: raw files never in git (CLAUDE.md); processed files are derived and contain annotations
+data/
+camera/
+senato/
+/*.xlsx
+
+# Generated outputs: runs, LLM cache, annotation sheets and their backups
+outputs/
+
+# Office lock files
+~$*
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Temporary files written by the pipeline (atomic writes)
+*.tmp
+
+# Editors, OS, tools
+.vscode/
+.idea/
+.DS_Store
+.claude/settings.local.json
+screenlog.*
