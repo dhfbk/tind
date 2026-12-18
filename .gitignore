@@ -7,6 +7,9 @@ camera/
 senato/
 /*.xlsx
 
+# Downloaded models (Hugging Face cache)
+models/
+
 # Generated outputs: runs, LLM cache, annotation sheets and their backups
 outputs/
 

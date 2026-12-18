@@ -15,3 +15,14 @@ eurovoc:
   concurrency: 4
   timeout: 120
   max_retries: 3
+
+cap:
+  model: classla/ParlaCAP-Topic-Classifier   # downloaded from Hugging Face on the first run
+  revision: null             # a commit hash to pin the model version; null = latest (the used commit is saved in cap.meta.json)
+  # One window per unit: the text alone, truncated to 512 tokens (the model was trained on single
+  # speeches, without titles).
+  max_length: 512
+  batch_size: 8
+  device: auto               # auto (GPU if available) | cuda | cpu
+  top_k: 3                   # labels to use (all 22 probabilities are saved)
+  min_confidence: 0.6        # below this the model card calls the prediction uncertain ("Mix")

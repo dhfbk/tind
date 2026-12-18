@@ -72,7 +72,7 @@ def pairs_command(
 
 @app.command("labels")
 def labels_command(
-    taxonomy: Annotated[str, typer.Argument(help="Taxonomy: eurovoc (cap not available yet).")],
+    taxonomy: Annotated[str, typer.Argument(help="Taxonomy: eurovoc or cap.")],
     input: Annotated[Path, typer.Argument(
         help="Topic annotation workbook (e.g. v3-hida.xlsx). Only unit metadata and text are read.")],
     limit: Annotated[int | None, typer.Option(help="Only the first N units (for testing).")] = None,
@@ -85,22 +85,30 @@ def labels_command(
     from dotenv import load_dotenv
 
     from tind.io import read_units_from_workbook
-    from tind.taxonomies import eurovoc
+    from tind.taxonomies import cap, eurovoc
 
-    if taxonomy != "eurovoc":
-        raise typer.BadParameter("only 'eurovoc' is available for now")
+    if taxonomy not in ("eurovoc", "cap"):
+        raise typer.BadParameter("taxonomy must be 'eurovoc' or 'cap'")
     if not input.exists():
         raise typer.BadParameter(f"{input} does not exist")
     p = _load_yaml(paths)["labels"]
-    cfg = eurovoc.EuroVocConfig(**_load_yaml(config)["eurovoc"])
     load_dotenv(p["env_file"])
+    units = read_units_from_workbook(input)
+    if limit is not None:
+        units = units[:limit]
+
+    if taxonomy == "cap":
+        cap_cfg = cap.CAPConfig(**_load_yaml(config)["cap"])
+        clf = cap.CAPClassifier(cap_cfg, Path(p["hf_cache_dir"]), os.environ.get("HF_TOKEN") or None)
+        counts = cap.run_cap(units, clf, cap_cfg, Path(p["labels_dir"]), input)
+        logger.info("written %s: %s", Path(p["labels_dir"]) / "cap.jsonl", counts)
+        return
+
+    cfg = eurovoc.EuroVocConfig(**_load_yaml(config)["eurovoc"])
     url = os.environ.get("KEVLAR_API_URL")
     if not url:
         raise typer.BadParameter(f"KEVLAR_API_URL must be set in {p['env_file']}")
     client = eurovoc.KevlarClient(url, os.environ.get("KEVLAR_TOKEN"), cfg.timeout, cfg.max_retries)
-    units = read_units_from_workbook(input)
-    if limit is not None:
-        units = units[:limit]
     counts = eurovoc.run_eurovoc(units, client, cfg, Path(p["labels_dir"]), input)
     logger.info("written %s: %s", Path(p["labels_dir"]) / "eurovoc.jsonl", counts)
 

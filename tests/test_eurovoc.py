@@ -58,3 +58,11 @@ def test_run_and_resume(tmp_path):
     assert ev.run_eurovoc(units, client, CFG, tmp_path, Path("in.xlsx")) == {"ok": 3}
     assert client.calls == ["testo 1"]
     assert len(list(read_jsonl(tmp_path / "eurovoc.jsonl", TaxonomyLabels))) == 3
+
+
+def test_cap_labels_and_selection():
+    from tind.taxonomies import cap
+    rec = cap.probs_to_labels("U1", "m", [0.1, 0.7, 0.2], {0: "Other", 1: "Health", 2: "Labor"})
+    assert rec.labels == [("Health", 0.7), ("Labor", 0.2), ("Other", 0.1)]
+    assert [d.label for d in cap.select_labels(rec, 2)] == ["Health", "Labor"]
+    assert cap.select_labels(rec, 3, min_confidence=0.8) == []

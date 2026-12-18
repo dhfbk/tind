@@ -16,3 +16,4 @@ extract:
 labels:
   env_file: .env                     # KEVLAR_API_URL (and optional KEVLAR_TOKEN)
   labels_dir: data/processed/labels  # <taxonomy>.jsonl and <taxonomy>.meta.json
+  hf_cache_dir: models/hf           # Hugging Face models (CAP), downloaded on first use; HF_TOKEN from .env
